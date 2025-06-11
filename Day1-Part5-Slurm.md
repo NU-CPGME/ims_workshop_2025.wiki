@@ -110,6 +110,8 @@ Underneath the shebang and the SBATCH parameters you put all of the commands you
 #SBATCH --mail-type=FAIL
 
 cd ~
+mkdir -p IMS_ws
+cd IMS_ws
 
 # Trim reads
 /projects/e32825/Applications/fastp \
@@ -209,6 +211,8 @@ IFS=$'\n' read -d '' -r -a input_args < list.txt
 library=${input_args[$SLURM_ARRAY_TASK_ID]}
 
 cd ~
+mkdir -p IMS_ws
+cd IMS_ws
 
 # Trim reads
 /projects/e32825/Applications/fastp \
