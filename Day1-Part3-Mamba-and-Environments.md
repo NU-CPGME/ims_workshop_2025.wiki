@@ -4,14 +4,14 @@
 *Ramon Lorenzo Redondo, PhD (<ramon.lorenzo@northwestern.edu>)* 
 
 
-## Mamba <img src="images/mamba.png" width="80"/> 
+# Mamba <img src="images/mamba.png" width="80"/> 
 
 [Mamba](https://mamba.readthedocs.io/en/latest/index.html) (a C++ implementation of the python-based Conda software) is a software package manager that allows you to easily install much of the software required for this workshop on your computer. Software is installed into "environments" that can be activated and deactivated from the command line. By setting up Mamba/Conda environments you can have multiple versions of the same software on one computer and avoid conflicts between different versions of software packages or incompatible software. This will also allow you to easily install software and any other pre-requisite programs that are needed to run that software in one step. Another major advantage of Mamba/Conda (and a reason while we'll be using it for this workshop) is that you can be sure that everyone is using the same version of each software application regardless of when they download it and what computer they are using (good for reproducibility).
 
 For a nice introduction to the basic functionality and commands of Mamba/Conda (essentially the same for both), see [this tutorial](https://towardsdatascience.com/a-guide-to-conda-environments-bc6180fc533) or [here](https://docs.conda.io/projects/conda/en/latest/index.html) for more detail. 
 
 
-### Step 0 [OPTIONAL] - Download and install mamba or micromamba on your own computer:
+# Section 0 [OPTIONAL] - Download and install mamba or micromamba on your own computer:
 <summary><i>Click here for instructions on local mamba installation</i></summary>
 <details>
 
@@ -33,7 +33,7 @@ For a nice introduction to the basic functionality and commands of Mamba/Conda (
 
 </details>
 
-### Step 1 - Set up Mamba on Quest
+# Section 1 - Set up Mamba on Quest
 
 You only need to run these commands once. After you've set up conda this way it will always be available every time you log into Quest.
 
@@ -64,7 +64,7 @@ After this, either exit and log back in to Quest or type `source ~/.bashrc`
 >```
 
 
-### Step 2 - Set up bioconda
+# Section 2 - Set up bioconda
 
 Enter the following commands, either one at a time or cut and paste all of them into your terminal. The order of the commands is important, though. For more information, check out [Bioconda](https://bioconda.github.io/)
 
@@ -78,7 +78,7 @@ conda config --set channel_priority strict
 
 > Note, the commands for adding channels and setting channel_priority are slightly different between micromamba and conda. The commands above are specific for conda and probably will give you an error in micromamba. In micromamba you'll have to replace `--add` with `append`.
 
-### <a name="condainstall"></a>Step 3 - How to install packages in mamba environments:
+# <a name="condainstall"></a>Section 3 - How to install packages in mamba environments:
 
 Mamba environments can be set up by 1) manually creating a new environment and then adding software packages to the environment one at a time, 2) listing the software you want added to the environment when you create it, or 3) by using a specially formatted `environment.yml` file to create the environnment and install all the correct packages in one step. If you want more detail about setting up Conda and Mamba environments, take a look [here](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html).
 
@@ -146,14 +146,16 @@ conda remove -n ws_test1 --all
 
 ## Workshop Environments
 
-We are going to use software in mamba environments for several exercies in the rest of the workshop. These have been preinstalled in our shared project folder found here: `/projects/p30002/condaenvs`. To activate a conda environment that is not found at the default location in your home folder, you have to give the full or relative path to the environment. For example:
+We are going to use software in mamba environments for several exercies in the rest of the workshop. These have been preinstalled in our shared project folder found here: `/projects/e32825/condaenvs`. To activate a conda environment that is not found at the default location in your home folder, you have to give the full or relative path to the environment. For example:
 
 ```Shell
 conda activate /projects/e32825/condaenvs/alignment_env
 ```
 
+If you want to use these same environments after the workshop ends, copy the <i>**.yaml**</i> files to your home folder and install them locally using the method shown in **Example Option 3** above.
 
-## GitHub <img src="images/github.png" width="50"/> 
+
+# Section 4 - GitHub <img src="images/github.png" width="50"/> 
 
 We are using Github right now for hosting the workshop documents, but Github's primary use is for software source code development and version control. Often newer versions of software will be available on Github than in Conda/Mamba or in other package managers such as APT. A folder containing source code and supporting documents for a piece of software is called a "repository."
 
