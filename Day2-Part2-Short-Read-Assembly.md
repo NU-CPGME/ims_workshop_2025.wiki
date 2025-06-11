@@ -34,7 +34,9 @@ Read files for working on assemblies can be found here: `/projects/e32825/data/b
 ## Section 1 - Checking read counts
 
 ```Shell
-perl /projects/e32825/Scripts/fastq_stats.pl -p /projects/e32825/data/bacteria_assembly/workshop_reads/GAS > GAS.read_stats.untrimmed.txt
+perl /projects/e32825/Scripts/fastq_stats.pl \
+  -p /projects/e32825/data/bacteria_assembly/workshop_reads/GAS \
+  > GAS.read_stats.untrimmed.txt
 
 ```
 
