@@ -342,6 +342,9 @@ Files | Description
 `report.pdf` | A pdf version of the assembly report
 `report.tsv` | A tab-separated version of the report table that can be viewed in a spreadsheet program like Excel or in a text editor
 
+Examples of the quast output files can be found on the workshop GitHub site here:
+[Quast Results](https://github.com/NU-CPGME/ims_workshop_2025/tree/main/example_output/quast)
+
 ## Section 10 - On-your-own exercises 
 
 We have provided some other bacterial sequence reads for you to practice these steps on at your leisure. These sets of sequence reads can be found here: `/projects/e32825/data/bacteria_assembly/on_your_own_reads`
