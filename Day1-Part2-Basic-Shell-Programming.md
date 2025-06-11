@@ -230,7 +230,7 @@ Creating shell scripts like this is one way to start creating, maintaining, and 
 
 ---
 
-# [Back to table of contents](Home)
+**[Back to table of contents](Home)**
 
 ---
 
