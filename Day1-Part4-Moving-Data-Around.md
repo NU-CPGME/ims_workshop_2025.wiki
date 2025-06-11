@@ -5,7 +5,7 @@
 
 ---
 
-## Section 1 - File browsers
+# Section 1 - File browsers
 
 This is probably the most familiar way you can move files around between your computer or fsmresfiles and Quest. These browsers allow you to access and browse Quest's filesystem in a graphical fashion and allows you to drag and drop files or folders back and forth. This works pretty well in most cases.
 
@@ -15,7 +15,7 @@ Options:
 
 <img src="images/95988_filezilla_icon.png" width="40">[FileZilla](https://filezilla-project.org/) (This one is just free)
 
-## Section 2 - Rsync
+# Section 2 - Rsync
 
 This is my most-used function for moving data around between my computer, Quest, and fsmresfiles. One of its greatest strengths is its ability to pick up a transfer that was interrupted and its ability to detect differences between the source and destination so that only files not already at the destination will be transferred.
 
@@ -30,7 +30,7 @@ The general structure of the command is;
 
 You can use rsync to move files and directories on your own computer. If you want to transfer back and forth between a remote server (like Quest), you'll have to put your NetID (or other login if its not Quest), an ampersand (`@`) and the server address before the source or destination path and separate it with a colon `:`. For example: `abc123@quest.it.northwestern.edu:/path/to/directory/file.txt`
 
-### Section 2.1 - Rsync examples
+## Section 2.1 - Rsync examples
 
 Transferring all reads files in a directory on your computer into a directory on Quest:
 
@@ -53,16 +53,15 @@ rsync -a -L --progress <abc123@quest.it.northwestern.edu:"/projects/e32825/resul
 *NOTE FOR QUEST*: You cannot access an external server using rsync on Quest (or at least I haven't figured out how to do it). You should always run rync in a terminal on your own computer whether transferring to or from Quest.
 
 
-## Section 3 - Onedrive
+# Section 3 - Onedrive
 
 The more you can avoid Onedrive or SharePoint for storing or transferring data to and from Quest, the better. There are some options for uploading and downloading to your own computer like [rclone](https://rclone.org/) or [Globus](https://services.northwestern.edu/TDClient/30/Portal/KB/ArticleDet?ID=1969), but I don't find them very straightforward or easy to navigate. You're probably best off downloading from OneDrive to your own computer and then using `rsync` or a server browser program like FileZilla or CyberDuck to transfer. 
 
-## Section 4 - NCBI Genbank and SRA
-
+# Section 4 - NCBI Genbank and SRA
 
 For genome or gene sequence information, use [NCBI Datasets](https://www.ncbi.nlm.nih.gov/datasets/docs/v2/command-line-tools/download-and-install/). Use a web browser to find sequence information on NCBI [Genomes](https://www.ncbi.nlm.nih.gov/home/genomes/), [Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy), or other databases. 
 
-### Section 4.1 -  Genome download instructions (Genbank)
+## Section 4.1 -  Genome download instructions (Genbank)
 
 Activate the `ncbi_datasets_env` Conda environment (including the conda-forge package `ncbi-datasets-cli`):
 ```
@@ -82,7 +81,7 @@ datasets download genome taxon "Human respiratory syncytial virus" \
   --filename RSV.zip
 ```
 
-### Section 4.2 - Sequence read download instructions (SRA)
+## Section 4.2 - Sequence read download instructions (SRA)
 
 Online instructions here: [https://www.ncbi.nlm.nih.gov/sra/docs/sradownload/](https://www.ncbi.nlm.nih.gov/sra/docs/sradownload/)
 

@@ -107,7 +107,7 @@ mamba create -c bioconda -n ws_test2 circlator
 
 New software can be installed in an existig environment by activating the environment and then using the `mamba install` command.
 
-> [!CAUTION]
+> [!WARNING]
 > The more software packages you install in an environemnt, the more risk you'll have that conflicts between the software packages will arise. Sometimes it can take a very long time for Mamba to resolve those conflicts or else it can't resolve them at all. Just be aware. 
 
 **Example Option 3**: Environment files that contain lists of packages and other information can be used to quickly create environments. These are formatted as .yaml configuration files.
@@ -132,14 +132,23 @@ mamba env create -f environment.yml
 
 **Other useful Mamba commands**:
 
-* To print a list of all of your installed mamba environemnts: `conda env list`
-* To remove a mamba environment (like the ws_test environments we created above): `conda remove -n ws_test1 --all`
+* To print a list of all of your installed mamba environemnts: 
+
+```Shell
+conda env list
+```
+
+* To remove a mamba environment (like the ws_test environments we created above):
+
+```Shell
+conda remove -n ws_test1 --all
+```
 
 ## Workshop Environments
 
 We are going to use software in mamba environments for several exercies in the rest of the workshop. These have been preinstalled in our shared project folder found here: `/projects/p30002/condaenvs`. To activate a conda environment that is not found at the default location in your home folder, you have to give the full or relative path to the environment. For example:
 
-```
+```Shell
 conda activate /projects/e32825/condaenvs/alignment_env
 ```
 
@@ -158,7 +167,7 @@ Below are the commands to "clone" (copy) the Github repository for Filtlong onto
 > Replace "\<netid\>" in the commands below with your own NetID
 
 ```Shell
-mkdir /projects/e32825/<netid>/applications
+mkdir -p /projects/e32825/<netid>/applications
 cd /projects/e32825/<netid>/applications
 ```
 
