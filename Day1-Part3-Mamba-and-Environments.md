@@ -54,7 +54,9 @@ conda init
 After this, either exit and log back in to Quest or type `source ~/.bashrc`
 
 >If your command prompt now looks like this:
-> `(base)[abc123@quser32 ~]$` 
+> ```
+> (base)[abc123@quser32 ~]$
+> ``` 
 > then run the following command to keep Conda from starting its base environment every time you log in:
 >
 >```
@@ -84,14 +86,15 @@ Mamba environments can be set up by 1) manually creating a new environment and t
 
 ```Shell
 mamba create -n ws_test1
-mamba activate ws_test1
+conda activate ws_test1
 mamba install -c bioconda circlator
 ```
 
 >[Circlator](https://github.com/sanger-pathogens/circlator) is a program that can be used to circularise genome assemblies. It's only being installed for the purpose of demonstrating mamba environments.
 
 When you are done using the environment, you can exit it using 
-```
+
+```Shell
 conda deactivate
 ```
 to return to your base environment.
@@ -104,7 +107,7 @@ mamba create -c bioconda -n ws_test2 circlator
 
 New software can be installed in an existig environment by activating the environment and then using the `mamba install` command.
 
->[[!CAUTION]
+> [!CAUTION]
 > The more software packages you install in an environemnt, the more risk you'll have that conflicts between the software packages will arise. Sometimes it can take a very long time for Mamba to resolve those conflicts or else it can't resolve them at all. Just be aware. 
 
 **Example Option 3**: Environment files that contain lists of packages and other information can be used to quickly create environments. These are formatted as .yaml configuration files.
