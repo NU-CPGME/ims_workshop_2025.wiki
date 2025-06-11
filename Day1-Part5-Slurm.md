@@ -22,13 +22,13 @@ The more resources you take from the login node, the harder it will be for anyon
 
 The general guidance is that most regular analyses should be submitted as Slurm jobs. 
 
-## Section 1 - Single job batch scripts
+# Section 1 - Single job batch scripts
 
 Batch scripts can be created in and edited in a simple text editor on your computer (don't use Word!) or a code editor like [Visual Studio Code](https://code.visualstudio.com/) which also has some nice syntax highlighting options. 
 
 The easiest is probably to have a template in your home folder on Quest that you can edit in nano.
 
-### Section 1.1 -  Batch script header
+## Section 1.1 -  Batch script header
 
 The first line of batch script should start with the bash shebang: `#!/bin/bash`
 
@@ -40,14 +40,14 @@ That should be followed by your job parameter requests as `#SBATCH` parameters.
 
 ```Shell
 #!/bin/bash
-#SBATCH -A b1042
-#SBATCH -p genomics
+#SBATCH -A e32825
+#SBATCH -p short
 #SBATCH -N 1
 ```
 
 `-A`: Allocation, which is the Quest genomics allocation that you should always be using for genomics jobs.
 
-`-p`: partition to use. `genomics` is the general partition and should work well for most of your jobs. Other partitions and their available resources in terms of nodes, cores, and max job duration are found [here](https://www.it.northwestern.edu/departments/it-services-support/research/computing/quest/genomics-compute-cluster.html).
+`-p`: partition to use. `short` is for jobs expected to require 4 hours of compute time or less. Other partitions and their available resources in terms of nodes, cores, and max job duration are found [here](https://www.it.northwestern.edu/departments/it-services-support/research/computing/quest/genomics-compute-cluster.html).
 
 `-N`: Number of nodes requested. All of the software we use in this workshop can be multithreaded, but generally only run on a single computer (i.e. node) so this will almost always stay at 1. 
 
@@ -88,7 +88,7 @@ You can also request certain amounts of memory using `--mem` or `--mem-per-cpu`,
 
 `--mail-type`: The conditions in which the server will email. This can be BEGIN, END, FAIL, ALL, or some combination of these separated by commas. Unless you like getting lots of emails from Slurm, either excluding this or just using FAIL should be sufficient. 
 
-### Section 1.2 - Batch script commands
+## Section 1.2 - Batch script commands
 
 Underneath the shebang and the SBATCH parameters you put all of the commands you want to run in your job. This can be any combination of bash commands including loops or conditionals. 
 
@@ -99,8 +99,8 @@ Underneath the shebang and the SBATCH parameters you put all of the commands you
 ```Shell
 #!/bin/bash
 #SBATCH --job-name="trim_reads"
-#SBATCH -A b1042
-#SBATCH -p genomics
+#SBATCH -A e32825
+#SBATCH -p short
 #SBATCH -t 01:00:00
 #SBATCH -N 1
 #SBATCH --ntasks-per-node=12
@@ -112,9 +112,9 @@ Underneath the shebang and the SBATCH parameters you put all of the commands you
 cd ~
 
 # Trim reads
-/projects/p30002/Applications/fastp \
-    --in1 /projects/b1042/OzerLab/workshop/bacteria_assembly/workshop_reads/GAS_1.fastq.gz \
-    --in2 /projects/b1042/OzerLab/workshop/bacteria_assembly/workshop_reads/GAS_2.fastq.gz \
+/projects/e32825/Applications/fastp \
+    --in1 /projects/e32825/data/bacteria_assembly/workshop_reads/GAS_1.fastq.gz \
+    --in2 /projects/e32825/data/bacteria_assembly/workshop_reads/GAS_2.fastq.gz \
     --out1 GAS_trimmed_paired_1.fastq.gz \
     --unpaired1 GAS_trimmed_unpaired_1.fastq.gz \
     --out2 GAS_trimmed_paired_2.fastq.gz \
@@ -124,11 +124,11 @@ cd ~
 ```
 
 
-## Section 2 - Submitting Slurm jobs
+# Section 2 - Submitting Slurm jobs
 
 Easy: `sbatch batch.sh`
 
-## Section 3 -  Monitoring Slurm jobs
+# Section 3 -  Monitoring Slurm jobs
 
 You can see whether you job is pending or running using the following command:
 
@@ -136,14 +136,7 @@ You can see whether you job is pending or running using the following command:
 squeue --me
 ```
 
-Alternatively, if you add the following line to your `~/.bashrc` file you can use the `my_squeue` command for more robust information:
-
-```Shell
-alias my_squeue='squeue --format="%.18i %.9P %.30j %.8u %.8T %.10M %.9l %.6D %R" --me'
-```
-
-
-## Section 4 - Array batch scripts:
+# Section 4 - Array batch scripts:
 
 One of the superpowers of a compute cluster like Quest is that, if resources allow, you can run lots of jobs at the same time unlike on your own computer where you often have to run them one after the other. For example, if you have just sequenced 50 genomes on the MiSeq, rather than assemble them one at a time on your computer you can instead assemble them all at the same time in Quest.
 
@@ -151,7 +144,7 @@ Array jobs allow you to easily run the same commands on a set of data.
 
 Array job scripts are formatted very similar to single job scripts with a few additions:
 
-### Section 4.1 - Array batch header
+## Section 4.1 - Array batch header
 
 You should have all the same parameters as above, but now you'll have to include an SBATCH parameter that tells Slurm to start multiple jobs from the same script submission:
 
@@ -167,7 +160,7 @@ You should have all the same parameters as above, but now you'll have to include
 
 You should also change the STDOUT `-o` and STDERR `-e` output files to include the job number assigned by Slurm (`%A`) and the array number of the job (`%a`), i.e. 0, 1, or 2. This way the output files from the job won't all have the same name and overwrite each other.
 
-### Section 4.2 - Array batch commands
+## Section 4.2 - Array batch commands
 
 Here is where we tell the job what the parameters are for each job submitted from this script. One easy way to do this is to have those parameters in a separate text file. For example, if you have multiple sequence read files and you want to run the same commands on each, then you should have a separate file that will contain the prefixes of all those read files, one per line:
 
@@ -201,8 +194,8 @@ After this you can have similar bash commands, but now instead of having just on
 ```Shell
 #!/bin/bash
 #SBATCH --job-name="trim_reads"
-#SBATCH -A b1042
-#SBATCH -p genomics
+#SBATCH -A e32825
+#SBATCH -p short
 #SBATCH -t 01:00:00
 #SBATCH -N 1
 #SBATCH --ntasks-per-node=12
@@ -218,9 +211,9 @@ library=${input_args[$SLURM_ARRAY_TASK_ID]}
 cd ~
 
 # Trim reads
-/projects/p30002/Applications/fastp \
-    --in1 /projects/b1042/OzerLab/workshop/bacteria_assembly/workshop_reads/batch/${library}_1.fastq.gz \
-    --in2 /projects/b1042/OzerLab/workshop/bacteria_assembly/workshop_reads/batch/${library}_2.fastq.gz \
+/projects/e32825/Applications/fastp \
+    --in1 /projects/e32825/data/bacteria_assembly/workshop_reads/batch/${library}_1.fastq.gz \
+    --in2 /projects/e32825/data/bacteria_assembly/workshop_reads/batch/${library}_2.fastq.gz \
     --out1 ${library}_trimmed_paired_1.fastq.gz \
     --unpaired1 ${library}_trimmed_unpaired_1.fastq.gz \
     --out2 ${library}_trimmed_paired_2.fastq.gz \
@@ -237,7 +230,7 @@ ws_b
 ws_c
 ```
 
-### Section 4.3 - Using multiple parameters in an array job
+## Section 4.3 - Using multiple parameters in an array job
 
 Time to get a bit fancier.
 
@@ -265,7 +258,7 @@ reference=${vars[1]}
 
 Now you can use the `${library}` and `${reference}` variables as needed in your subsequent commands.
 
-## Section 5 - Conda and Slurm
+# Section 5 - Conda and Slurm
 
 If you want to use a Conda enviroment within a batch job script, you'll have to add the following line to the script before the `conda activate` line:
 
@@ -278,6 +271,30 @@ After that you can activate the conda environment in the script as usual.
 ```
 conda activate /projects/e32825/condaenvs/alignment_env
 ```
+
+# Section 6 - Optional functions
+
+Here are a few small functions I have found useful when using Quest. Add these to your `~/.bashrc` file on Quest. Log out and back in again after changing the `.bashrc` file or use the commmand `source ~/.bashrc` to implement the changes. 
+
+## Section 6.1 - `my_squeue`
+
+This function provides more information from the squeue command on Quest:
+
+```Shell
+alias my_squeue='squeue --format="%.18i %.9P %.30j %.8u %.8T %.10M %.9l %.6D %R" --me'
+```
+
+## Section 6.2 - `pretty_tsv`
+
+This function allows you to view tab-separated data files (.tsv) in the terminal in evenly-spaced columns. 
+
+```Shell
+function pretty_tsv {
+    column -t -s $'\t' "$@"
+}
+```
+
+If you want a similar function for comma-separated (.csv) files, you can make a new function named pretty_csv and change the tab character`\t` to a comma `,`.
 
 ---
 

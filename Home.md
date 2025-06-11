@@ -3,7 +3,7 @@
 # PATHOGEN GENOMICS ON QUEST WORKSHOP
 
 ### Chicago, IL
-**February 2025**
+**June 2025**
 
 
 *Egon A. Ozer, MD PhD (<e-ozer@northwestern.edu>)*  
@@ -13,29 +13,35 @@
 
 # Table of Contents
 
-### Section 1 - [Software to install](01-Install-Software)
+## Day 1
 
-### Section 2 - [Using Terminal and the Command Line](02-Terminal-and-Command-Line)
+### Section 1 - [Terminal and the Command Line](Day1-Part1-Terminal-and-Command-Line)
 
-### Section 3 - [Basic Shell Programming](03-Basic-shell-programming)
+### Section 2 - [Basic Shell Programming](Day1-Part2-Basic-Shell-Programming)
 
-### Section 4 - [Logging into Quest](04-Logging-Into-Quest)
+### Section 3 - [Using Mamba and Environments](Day1-Part3-Mamba-and-Environments)
 
-### Section 5 - [Installing Mamba and Using Environments](05-Install-Mamba-and-Environments)
+### Section 4 - [Moving Data to and from Quest](Day1-Part4-Moving-Data-Around)
 
-### Section 6 - [Moving Data to and from Quest](06-Moving-Data-Around)
+### Section 5 - [How to use Slurm](Day1-Part5-Slurm)
 
-### Section 7 - [How to use Slurm](07-Slurm)
+## Day 2
 
-### Section 8 - [Sequencing File Types](08-Sequencing-File-Types)
+### Section 1 - [Sequencing File Types](Day2-Part1-Sequencing-File-Types)
 
-### Section 9 - [Bacterial Short Read Assembly](09-Short-Read-Assembly)
+### Section 2 - [Bacterial Short Read Assembly](Day2-Part2-Short-Read-Assembly)
 
-### Section 10 - [Generating Viral Consensus Sequences](10-Viral-Alignment-Consensus)
+### Section 3 - [Generating Viral Consensus Sequences](Day2-Part3-Viral-Alignment-Consensus)
 
-### Section 11 - [Alignment and Variant Callilng](11-Alignment-and-Variant-Calling)
+### Section 4 - [Alignment and Variant Callilng](Day2-Part4-Alignment-and-Variant-Calling)
 
-### Section 12 - [Nanopore Long Read Assembly](12-Long-Read-Assembly)
+## Day 3
+
+### Section 1 - [Nanopore Long Read Assembly](Day3-Part1-Long-Read-Assembly)
+
+### Section 2 - [Introduction to Phylogenetics](Day3-Part2-Introduction-to-Phylogenetics)
+
+### Section 3 - [Basic Data Visualization in R](Day3-Part3-R-Basics)
 
 ---
 <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.

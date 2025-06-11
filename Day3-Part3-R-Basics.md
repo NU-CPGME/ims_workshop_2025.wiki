@@ -275,7 +275,7 @@ library("ggpubr")
 Read the Metadata: 
 
 ```r
-Metadata<-read.csv("../../../Workshop2024/Workshop2024_Materials_Phylo_Part/SARSCoV2_BA4.metadata.tsv",sep = "\t")
+Metadata<-read.csv("SARSCoV2_BA4.metadata.tsv",sep = "\t")
 ```
 
 Transform collection date into a date format with lubridate
@@ -345,7 +345,7 @@ Now, we will visualize our temporal tree.
 Read the tree
 
 ``` r
-time_tree <- read.nexus("../../../Workshop2024/Phylodynamics/timetree_out/timetree.nexus")
+time_tree <- read.nexus("timetree.nexus")
 TreeData<-as.data.frame(as_tibble(time_tree))
 names(TreeData)[4]<-"strain"
 ```
