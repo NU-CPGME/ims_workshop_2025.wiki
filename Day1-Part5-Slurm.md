@@ -101,7 +101,7 @@ Underneath the shebang and the SBATCH parameters you put all of the commands you
 #SBATCH --job-name="trim_reads"
 #SBATCH -A e32825
 #SBATCH -p short
-#SBATCH -t 00:10:00
+#SBATCH -t 00:05:00
 #SBATCH -N 1
 #SBATCH --ntasks-per-node=12
 #SBATCH -o trim_reads.out
@@ -198,7 +198,7 @@ After this you can have similar bash commands, but now instead of having just on
 #SBATCH --job-name="trim_reads"
 #SBATCH -A e32825
 #SBATCH -p short
-#SBATCH -t 00:15:00
+#SBATCH -t 00:05:00
 #SBATCH -N 1
 #SBATCH --ntasks-per-node=12
 #SBATCH --array=0-2
@@ -296,6 +296,16 @@ This function allows you to view tab-separated data files (.tsv) in the terminal
 function pretty_tsv {
     column -t -s $'\t' "$@"
 }
+```
+
+After running the command `source ~/.bashrc` compare the outputs of the following commands:
+
+```Shell
+cat /projects/e32825/data/examples/example.tsv
+```
+
+```Shell
+pretty_tsv /projects/e32825/data/examples/example.tsv
 ```
 
 If you want a similar function for comma-separated (.csv) files, you can make a new function named pretty_csv and change the tab character`\t` to a comma `,`.
