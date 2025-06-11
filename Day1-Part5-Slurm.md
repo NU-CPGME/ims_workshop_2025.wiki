@@ -1,4 +1,4 @@
-**February 2025**
+**June 2025**
 
 *Egon A. Ozer, MD PhD (<e-ozer@northwestern.edu>)*  
 *Ramon Lorenzo Redondo, PhD (<ramon.lorenzo@northwestern.edu>)*  
@@ -101,7 +101,7 @@ Underneath the shebang and the SBATCH parameters you put all of the commands you
 #SBATCH --job-name="trim_reads"
 #SBATCH -A e32825
 #SBATCH -p short
-#SBATCH -t 01:00:00
+#SBATCH -t 00:10:00
 #SBATCH -N 1
 #SBATCH --ntasks-per-node=12
 #SBATCH -o trim_reads.out
@@ -196,7 +196,7 @@ After this you can have similar bash commands, but now instead of having just on
 #SBATCH --job-name="trim_reads"
 #SBATCH -A e32825
 #SBATCH -p short
-#SBATCH -t 01:00:00
+#SBATCH -t 00:15:00
 #SBATCH -N 1
 #SBATCH --ntasks-per-node=12
 #SBATCH --array=0-2
