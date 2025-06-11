@@ -155,7 +155,7 @@ conda activate /projects/e32825/condaenvs/alignment_env
 If you want to use these same environments after the workshop ends, copy the <i>**.yaml**</i> files to your home folder and install them locally using the method shown in **Example Option 3** above.
 
 
-# Section 4 - GitHub <img src="images/github.png" width="50"/> 
+# GitHub <img src="images/github.png" width="50"/> 
 
 We are using Github right now for hosting the workshop documents, but Github's primary use is for software source code development and version control. Often newer versions of software will be available on Github than in Conda/Mamba or in other package managers such as APT. A folder containing source code and supporting documents for a piece of software is called a "repository."
 
