@@ -7,7 +7,7 @@
 
 The shell is the command processor that has been running all of the commands that we've been using in the Terminal so far. It also functions as a programming language and learning a few tricks can greatly improve your productivity and make some repetitive tasks easier. There are a few different types of shell programs, but the most common is Bash (Bourne Again SHell). The default shell on Mac has been changed to Zsh. There are some differences, but the basic functions that we will be using the most are the same.
 
-## Section 1 - Loops
+# Section 1 - Loops
 
 The "for" loop is a basic but powerful function in Bash. For loops allow you to perform commands mutiple times or on groups of files or variable.
 
@@ -67,7 +67,7 @@ do
 ```
 
 
-## Section 2 - Getting loop variables from a file
+# Section 2 - Getting loop variables from a file
 
 Sometimes all the variables you want to use will be in a file. One example could be a file with a list of sample IDs. You can use the `while` and `read` functions to use these variables in loops.
 
@@ -115,9 +115,9 @@ Suzy likes to eat pears
 John likes to eat figs
 ```
 
-## Section 3 - Basic variable manipulation using Perl one-liners
+# Section 3 - Basic variable manipulation using Perl one-liners
 
-### Section 3.1 - Intro to regular expressions
+## Section 3.1 - Intro to regular expressions
 
 A frequent activity when managing data on the command line is manipulation of file names or other data. Most often, I find I'll want to use the prefix of input files in a loop to name the output files. To do this, I want to use a method for string manipulation. There are great several tools available for this such as [sed](https://www.grymoire.com/Unix/Sed.html) and [awk](https://www.gnu.org/software/gawk/manual/gawk.html), but we'll discuss one simple method: using regular expressions in a Perl one-line program.
 
@@ -164,7 +164,7 @@ A longer list of wildcards and repetitions can be found [here](http://www.troubl
 
 For example, in the filename <i>**genome_187.fasta**</i>: applying the substitution command `s/\d+/one/` will match a pattern of one or more (`+`) consecutive digit characterss (`\d`) and replaces them with the word `one` to give you the result <i>**genome_one.fasta**</i>. 
 
-### Section 3.2 - Applying regular expressions
+## Section 3.2 - Applying regular expressions
 
 Now to actually apply the substitution command we will use Perl, a programming language built into nearly all Linux and Unix (like MacOS) distributions. To do so we'll pipe the string we want to change into the perl one-liner command, which would look like this. 
 
@@ -193,7 +193,7 @@ Hopefully you can see how this might be useful for organizing the results and ou
 
 If you want to play around and test the behavior of a regular expression to see if it will match the pattern in your data that you expect, there are several regular expression testers on the internet. This is the one I use most often because it does a good job of highlighting and explaining the matches: [Regular Expressions 101](https://regex101.com/)
 
-## Section 4 - Shell script files
+# Section 4 - Shell script files
 
 If there are sets of commands or loops that you use repeatedly, you probably don't want to type them over and over again. You can solve this by creating shell script files that contain all the commands you would usually type out one at a time. The commands in the file can then be run using the `sh` command. 
 

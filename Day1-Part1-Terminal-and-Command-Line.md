@@ -287,7 +287,7 @@ Some useful commands in `nano`
 * Ctrl-k: Delete a line. 
 * Ctrl-x: Exit `nano`
 
-## Section 3.4 - `nano` syntax highlighting
+## Section 3.4 `nano` syntax highlighting
 
 If you are editing files in `nano` on quest it is nice to be able to have syntax highlighting available. Syntax highlighting, or syntax coloring, is used to distinguish parts of source code using color. It can draw attention to syntax errors or other problems with code. It's also a bit prettier!
 
