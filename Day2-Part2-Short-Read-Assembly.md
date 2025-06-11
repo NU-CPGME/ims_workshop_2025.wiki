@@ -128,6 +128,12 @@ Files | Description
 `GAS_trimmed_unpaired_1.fastq.gz` & `_2.fastq.gz` | Unpaired reads remaining after trimming 
 `GAS_fastp.html` | Filtering and trimming report. Can view with Firefox or other web browser
 
+You can download an example of the fastp html output for this read set from the Workshop GitHub site here:
+
+[GAS_fastp.html](https://github.com/NU-CPGME/ims_workshop_2025/blob/main/example_output/fastp/GAS_fastp.html)
+
+Click the download button in the top right of the box and then open the downloaded file with a web browser. 
+
 ## Section 5 - Checking post-processing read counts
 
 We will only be using the paired read outputs in the next steps, so we'll count those. 
