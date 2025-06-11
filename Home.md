@@ -2,7 +2,9 @@
 
 # PATHOGEN GENOMICS ON QUEST WORKSHOP
 
-### Chicago, IL
+**[bit.ly/IMS_WS_2025](https://bit.ly/IMS_WS_2025)**
+
+**Chicago, IL**
 **June 2025**
 
 
