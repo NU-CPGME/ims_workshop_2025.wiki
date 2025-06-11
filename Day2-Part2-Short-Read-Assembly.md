@@ -189,6 +189,15 @@ Close and save the document, then submit the job request:
 sbatch spades.sh
 ```
 
+> [!TIP]
+> If you're impatient like me, you can watch the output of the Spades command after the job has started (check using the `squeue --me` or `my_squeue` command). To follow along, just use the `-f` option of the `tail` command to view the `spades.out` file as it is being filled:
+>
+> ```Shell
+> tail -f spades.out
+> ```
+>
+> To stop printing the file to the screen, press the `control` and `c` keys together.
+
 **Outputs**
 
 All of the output files can be found in the `GAS_assembly` folder. There are a lot of files in there, so we're just going to pick a few of the most relevant to describe.
