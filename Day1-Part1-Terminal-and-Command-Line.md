@@ -96,7 +96,8 @@ ln -s /projects/e32825
 
 `rm` deletes files or folder
 
-<img src="images/warn.png" width="25"> Be very careful with the `rm` function. There is no recycle bin or trash can that files go into before deletion. There is no way to recover a file or folder that has been deleted with `rm`. When it's gone, it's gone.
+> [!CAUTION]
+> Be very careful using the `rm` function. There is no recycle bin or trash can that files go into before deletion. There is no way to recover a file or folder that has been deleted with `rm`. When it's gone, it's gone.
 
 Usage:
 
@@ -151,8 +152,14 @@ Character counts can be output with `-c` and word counts with `-w`.
 
 If you want to direct the output of a command that usually prints to the screen to a file instead, just use the redirect character `>` at the end of the command and type a file name to direct the file to.
 
-* Example: `cat genome.fasta > new_file.fasta`
-* <img src="images/warn.png" width="25"/>**WARNING**: If you redirect to an existing file, it will be overwritten by the new file. The overwritten data will not be able to be recovered. 
+Example: 
+
+```
+cat genome.fasta > new_file.fasta
+```
+
+> [!CAUTION]
+> If you redirect to an existing file, it will be overwritten by the new file. The overwritten data will not be able to be recovered. 
 
 To addend a file, i.e. to add new data to the end of the file wihtout overwriting the old data, you can use the `>>` redirect instead. 
 
@@ -231,19 +238,34 @@ Gzip compression software is not necessarily a standard program, but is so widel
 * To take a quick peek at a gzipped file, you can string a few commands together. For a read file named "reads_1.fastq.gz" you use this command: `gzip -cd reads_1.fastq.gz | less`. The `-cd` setting is actually two settings together, `-d` to decompress (rather than the default compress) and `-c` tells the program to output the decompressed file to the Terminal. You can then pipe that output to `less`.
 * An alternative to `gzip -cd` is the `zcat` command which works the same as `cat`, but for gzipped files. (`zcat` comes standard on Lubuntu, but is not found on all other systems)  
 
-## Section 3.2 `top` or `htop`
+## Section 3.2 `screen`
 
-These commands provide information on processor and memory usage on your system. Can be useful to get a sense of how many resources are being used, especially if you would like to run parallel processes in separate tabs or in `screen`
+One way to run concurrent programs or functions on Quest is to use the `screen` application. This allows you to open multiple virtual terminals within your current session. 
 
-`top`: present on nearly all Linux or Mac systems. Very basic information
+Applications running in a `screen` session on Quest will continue even if you disconnect.
 
-<img src="images/top.png">
+* To start a session: `screen`  
+* To disconnect from a screen session, but leave it running in the background: `ctrl+a` then `d` to "detatch"
+* To reconnect to a detatched screen session: `screen -r`. If you have multiple screen sessions going, it will prompt you to enter the ID number of the session you want to reattach.
+* To exit from a screen session and end the session: `exit`
 
-`htop`: More colorful and easier to read. Can also filter and sort the results. On some systems needs to be installed. More info [here](https://htop.dev/downloads.html).
+If you want to disconnect Quest and be able to log back into your screen session later, you will have to make sure to keep track of which login node screen is running on. To determine which login node you are currently on, look at your current command prompt. For example:
 
-<img src="images/htop.png">
+```Shell
+[eoz639@quser33 ~]$
+```
 
+The node I am logged into is `quser33`. If exit from Quest and log in again later and don't happen to log back into `quser33` again, then I can switch to that node after logging in using the command:
 
+```
+ssh quser33
+```
+
+Then I should be able to resume my screen session with:
+
+```
+screen -r
+```
 ## Section 3.3 `nano`
 
 Most Linux distributions and Macs have one or more built-in file editors for the command line. One example is VIM. But we're going to talk about another one called `nano`. This is useful for quickly creating or editing small text-based files.
