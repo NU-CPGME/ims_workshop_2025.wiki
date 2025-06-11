@@ -85,7 +85,9 @@ kraken \
 This small script distills the kraken report down to the top species-level assignment and percentage of reads assigned to the species. 
 
 ```
-perl /projects/e32825/Scripts/kraken-topspecies.pl GAS.kraken_report.txt GAS > GAS.kraken_topspecies.txt
+perl /projects/e32825/Scripts/kraken-topspecies.pl \
+  GAS.kraken_report.txt GAS \
+  > GAS.kraken_topspecies.txt
 ```
 
 ## Section 4 - Read trimming
