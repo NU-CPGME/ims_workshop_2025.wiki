@@ -190,7 +190,7 @@ sbatch spades.sh
 ```
 
 > [!TIP]
-> If you're impatient like me, you can watch the output of the Spades command after the job has started (check using the `squeue --me` or `my_squeue` command). To follow along, just use the `-f` option of the `tail` command to view the `spades.out` file as it is being filled:
+> If you're impatient like me, you can watch the output of a Slum job after the job has started (check using the `squeue --me` or `my_squeue` command). To follow along, just use the `-f` option of the `tail` command to view the `spades.out` file as it is being filled:
 >
 > ```Shell
 > tail -f spades.out
