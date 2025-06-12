@@ -297,15 +297,25 @@ cp /projects/e32825/Applications/artic-ncov2019/primer_schemes/nCoV-2019/V5.3.2/
 <details>
 
 > **Step 1.** Click the "+" button in the top left of the window to add a new connection
+>
 > <img src="images/fastx1.png" width="50%"/>
+>
 > **Step 2.** Enter the Quest login details in the popup and click OK
+>
 > <img src="images/fastx2.png" width="50%"/>
+>
 > **Step 3.** Double click the Quest bookmark to open the connection to Quest
+>
 > **Step 4.** Click the "+" button in the top left again. 
+>
 > <img src="images/fastx3.png" width="50%"/>
+>
 > **Step 5.** Click the "Gnome" button to open the Quest desktop environment
+>
 > <img src="images/fastx4.png" width="50%"/>
+>
 > **Step 6.** Click the "Activities" button in the desktop window to open the sidebar, then open the "Terminal". 
+>
 > <img src="images/fastx5.png" width="50%"/>
 
 </details>
