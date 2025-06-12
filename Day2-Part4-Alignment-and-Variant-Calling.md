@@ -107,7 +107,7 @@ Option | Explanation
 This [script](https://github.com/egonozer/bcftools_filter) uses the output of the VCF file to generate a consensus sequence based on the reference. 
 
 ```Shell
-perl /projects/p30002/Scripts/bcftools_filter.pl \
+perl /projects/e32825/Scripts/bcftools_filter.pl \
   -f /projects/e32825/data/reference/GAS_NGAS638.fasta \
   -h \
   -o GAS \

@@ -127,7 +127,7 @@ dependencies:
 To create an environment from the environemnt.yml file we would use the following command. Note when installing from an environment file we have to use the `env create` function instead of just `create` in the examples above: 
 
 ```Shell
-mamba env create -f environment.yml
+mamba env create -f environment.yaml
 ```
 
 **Other useful Mamba commands**:
