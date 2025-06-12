@@ -308,7 +308,7 @@ NC_009089.1	2214	.	A	.	120	.	DP=32;AF1=0;AC1=0;DP=13,17,0,0;MQ=60;FQ=-117	PL:DP:
 
 ## Section 7 - Tree files
 
-There are a number of differnt formats for storing phylogenetic trees or other relational data. One of the most common and simplest formats is [Newick format](https://evolution.genetics.washington.edu/phylip/newicktree.html). A relative of the Newick tree files is the [Nexus](https://en.wikipedia.org/wiki/Nexus_file) format which contains a newick-formatted tree but can also encode other data associated with the tree. 
+There are a number of differnt formats for storing phylogenetic trees or other relational data. One of the most common and simplest formats is [Newick format](https://phylipweb.github.io/phylip/newicktree.html). A relative of the Newick tree files is the [Nexus](https://en.wikipedia.org/wiki/Nexus_file) format which contains a newick-formatted tree but can also encode other data associated with the tree. 
 
 Common suffixes for tree files are `.tre` and `.nwk`, but there are others out there.
 
