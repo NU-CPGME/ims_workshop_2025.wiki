@@ -341,6 +341,7 @@ tablet
 
     <img src="images/tablet_loaded.png" width="100%" />
 
+7. Now open the nanopore long read alignment file <i>**cov_nanopore_sorted.bam**</i>. What do you notice is different? 
 
 Using Tablet can be helpful for quickly visualizing and validating important or suspicious variants in read alignments. 
 
