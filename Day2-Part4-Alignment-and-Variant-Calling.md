@@ -174,6 +174,8 @@ Extension | Description
 .consensus.subs.fa | A version of the reference genome with *only substitution* variants instantiated, but no masking of positions under minimum depth
 .log | A log file with the commands run and their outputs
 
+To view the Snippy html output, you can download it from the GitHub site here: [snippy output](https://github.com/NU-CPGME/ims_workshop_2025/tree/main/example_output/snippy)
+
 
 ## Section 6 - On-your-own exercises 
 
