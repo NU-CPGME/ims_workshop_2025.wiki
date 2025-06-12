@@ -333,7 +333,7 @@ tablet
     <img src="images/tablet_select.png" width="100%" />
 
 4. Once loaded, select the sequence you want to view in the left bar. Since our reference file only had one sequence, there is only one entry in the list.
-5. Let's examine one variant location from the variants file. There were three variants identified from postions 28,881 to 28,883. You could drag the window over to this position, but it's easier to use the "Jump to Base" function in the top bar. Select "Jump to Base", type "28881" into the box, and click "Padded Jump".  
+5. Let's examine one variant location from the variants file. There was one variant identified at position 8,393. You could drag the window over to this position, but it's easier to use the "Jump to Base" function in the top bar. Select "Jump to Base", type "8393" into the box, and click "Padded Jump".  
 
     <img src="images/tablet_jump.png" width="100%" />
 
