@@ -49,11 +49,11 @@ Throughout this example we are using reference sequences and primers obtained fr
 
 ```Shell
 bwa mem \
-	/projects/e32825/Applications/artic-ncov2019/primer_schemes/nCoV-2019/V5.3.2/SARS-CoV-2.reference.fasta \
-	/projects/e32825/data/covid/workshop_reads/cov_ws_01_1.fastq.gz \
-	/projects/e32825/data/covid/workshop_reads/cov_ws_01_2.fastq.gz | \
-	samtools view -bS -F 4 - | \
-	samtools sort -o cov_ws_01_sorted.bam -
+    /projects/e32825/Applications/artic-ncov2019/primer_schemes/nCoV-2019/V5.3.2/SARS-CoV-2.reference.fasta \
+    /projects/e32825/data/covid/workshop_reads/cov_ws_01_1.fastq.gz \
+    /projects/e32825/data/covid/workshop_reads/cov_ws_01_2.fastq.gz | \
+    samtools view -bS -F 4 - | \
+    samtools sort -o cov_ws_01_sorted.bam -
 samtools index cov_ws_01_sorted.bam
 
 ```
