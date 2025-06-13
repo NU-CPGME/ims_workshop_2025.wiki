@@ -26,10 +26,14 @@ treetime \
 hyphy
 ```
 
+Or install using the <i>**phylogenetics.yaml**</i> file from the GitHub site: [condaenvs](https://github.com/NU-CPGME/ims_workshop_2025/tree/main/condaenvs)
+
 
 **Copy the lecture files and move to phylogenetics folder**
 ```
-cp -r /projects/e32825/data/phylogenetics /projects/e32825/<your NetID>/
+mkdir -p /projects/e32825/<your NetID>/phylogenetics
+
+cp -r /projects/e32825/data/phylogenetics /projects/e32825/<your NetID>/phylogenetics
 
 cd /projects/e32825/<your NetID>/phylogenetics
 
