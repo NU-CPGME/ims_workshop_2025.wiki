@@ -190,7 +190,7 @@ To your great fortune, a program to reorient your sequences already exists: [dna
 #SBATCH -e dnaapler.err
 
 eval "$(conda shell.bash hook)"
-conda activate /projects/p30002/condaenvs/medaka_env
+conda activate /projects/e32825/condaenvs/medaka_env
 
 dnaapler all \
   -i KP_nanopore_medaka/consensus.fasta \
