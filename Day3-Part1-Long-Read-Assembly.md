@@ -126,7 +126,7 @@ It is good practice to perform at least one round of polishing on an assembly re
 #SBATCH -e medaka.err
 
 eval "$(conda shell.bash hook)"
-conda activate /projects/p30002/condaenvs/medaka_env
+conda activate /projects/e32825/condaenvs/medaka_env
 unset PYTHONPATH
 
 medaka_consensus \
