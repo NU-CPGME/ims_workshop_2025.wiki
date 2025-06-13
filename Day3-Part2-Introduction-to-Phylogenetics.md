@@ -1,6 +1,6 @@
 **June, 2025**
 
-_Egon A. Ozer, MD PhD_ (e-ozer@northwestern.edu)
+_Egon A. Ozer, MD PhD_ (e-ozer@northwestern.edu)  
 _Ramon Lorenzo-Redondo, Ph.D._ (ramon.lorenzo@northwestern.edu)
 
 ## Phylogenetic analyses
@@ -14,7 +14,7 @@ First, we need to activate the phylogenetics environment
 I previously created an environment with necessary software
 
 ```
-conda activate projects/e32825/condaenvs/phylogenetics_env
+conda activate /projects/e32825/condaenvs/phylogenetics_env
 ```
 
 *If you want to create the environment later somewhere else:*
