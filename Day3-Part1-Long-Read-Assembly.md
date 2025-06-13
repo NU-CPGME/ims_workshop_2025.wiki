@@ -55,10 +55,10 @@ When given sufficient resources Raven runs pretty fast, so we're going to submit
 eval "$(conda shell.bash hook)"
 conda activate /projects/e32825/condaenvs/autocycler_env
 
-raven \ 
+raven \
     -t 12 \
     -F KP_nanopore.raven.gfa \
-    /projects/e32825/data/nanopore_assembly/workshop_reads/KP_nanopore.fastq.gz \
+    /projects/e32825/data/nanopore_assembly/workshop_reads/KP.fastq.gz \
     > KP_nanopore.raven.fasta
 ```
 
