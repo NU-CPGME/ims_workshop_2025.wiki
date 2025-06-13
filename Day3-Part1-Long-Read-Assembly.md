@@ -92,9 +92,19 @@ Header field  |  Interpretation
 `RC:i` | Number of reads that were used in the polishing step
 `XO:i` | Was the sequence circularized? 0 = No, 1 = Yes
 
-We can download the `KP_nanopore.raven.gfa` file and view it in Bandage. To do so, open Bandage, select 'Load graph' in the menu to load the file, then click the 'Draw graph' button.
+We can view the `KP_nanopore.raven.gfa` in [Bandage](https://rrwick.github.io/Bandage/), a program for visualizing sequence assembly graphs. 
 
-In my case, this show four circularized sequences. You can select the 'Length' and 'Depth' buttons to show the lengths of each of the sequences as well as the coverage depths. 
+To do so for the workshop today, open the Terminal in Quest in FastX and open Bandage:
+
+```Shell
+conda activate /projects/e32825/condaenvs/bandage_env
+Bandage
+
+```
+
+Select 'Load graph' in the menu to load the file, then click the 'Draw graph' button.
+
+In my case, this shows four circularized sequences. You can select the 'Length' and 'Depth' buttons to show the lengths of each of the sequences as well as the coverage depths. 
 
 <img src="images/bandage_kp.png" width="100%">
 
@@ -102,7 +112,7 @@ In my case, this show four circularized sequences. You can select the 'Length' a
 
 It is good practice to perform at least one round of polishing on an assembly regardless of which program was used to generate the assembly. This compares the assembly to the sequencing reads and corrects any assembly errors found. Oxford Nanopore provides a polishing program that is tuned to their read data called [Medaka](https://github.com/nanoporetech/medaka). This program compares reads to the assembly and generates a consensus sequence.
 
-*medaka.sh*
+<i>**medaka.sh**</i>
 
 ```Shell
 #!/bin/bash
@@ -120,7 +130,7 @@ conda activate /projects/p30002/condaenvs/medaka_env
 unset PYTHONPATH
 
 medaka_consensus \
-    -i /projects/e32825/data/nanopore_assembly/workshop_reads/KP_nanopore.fastq.gz \
+    -i /projects/e32825/data/nanopore_assembly/workshop_reads/KP.fastq.gz \
     -d KP_nanopore.raven.fasta \
     -o KP_nanopore_medaka \
     -t 12 \
@@ -141,7 +151,7 @@ Setting | Description
 The output will be found in `KP_nanopore_medaka/consensus.fasta`. Medaka strips out and does not update the fasta header information that Raven produced, so we'll use a perl script to get information about the post-polishing consensus sequences.
 
 ```Shell
-perl /projects/p30002/Scripts/fasta_list.pl KP_nanopore_medaka/consensus.fasta
+perl /projects/e32825/Scripts/fasta_list.pl KP_nanopore_medaka/consensus.fasta
 ```
 
 Output of above command:
@@ -166,7 +176,7 @@ If you're lucky enough to have assembled circularaized sequences, you're probabl
 To your great fortune, a program to reorient your sequences already exists: [dnaapler](https://github.com/gbouras13/dnaapler).
 
 
- *dnaapler.sh*
+ <i>**dnaapler.sh**</i>
 
 ```Shell
 #!/bin/bash
@@ -210,7 +220,7 @@ grep ">" dnaapler/dnaapler_reoriented.fasta
 Output of above command:
 
 > [!NOTE]
-> Again, your output may look a bit different what is above.
+> Again, your output may look a bit different.
 
 ```
 >Utg1578 rotated=True rotated_gene=dnaA
